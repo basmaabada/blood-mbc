@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المستشفى | بنك الدم المركزي</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+</head>
+<body class="dashboard-body">
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="img/4.jpg" alt="Main Blood Center Logo" class="logo-img">
+            <span class="logo-text">لوحة تحكم المستشفى</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#" id="logout-btn" class="btn btn-outline">تسجيل الخروج</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="margin-top: 30px;">
+        <h1 id="hospital-name-header">جاري تحميل بيانات المستشفى...</h1>
+
+        <!-- قسم إدارة مخزون الدم -->
+        <div class="card">
+            <h2>إدارة مخزون الدم</h2>
+            <p>قم بتحديث عدد وحدات الدم المتوفرة في مستشفاك. ستظهر هذه البيانات للمتبرعين في نتائج البحث.</p>
+            <div id="hospital-blood-stock-grid" class="stats-grid" style="margin-top: 20px;">
+                <!-- سيتم ملء فصائل الدم هنا ديناميكياً -->
+                <p>جاري تحميل بيانات المخزون...</p>
+            </div>
+        </div>
+
+        <!-- قسم طلبات الدم الخاصة بالمستشفى -->
+        <div class="card">
+            <h2>طلبات الدم الخاصة بك</h2>
+            <p>تابع حالة طلبات الدم التي قمت بنشرها.</p>
+            <div class="table-wrapper">
+                <table class="data-table" id="hospital-requests-table">
+                    <thead>
+                        <tr>
+                            <th>فصيلة الدم</th>
+                            <th>تاريخ الطلب</th>
+                            <th>الحالة</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم ملء الطلبات هنا ديناميكياً -->
+                        <tr><td colspan="4">جاري تحميل الطلبات...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="firebase-config.js"></script>
+    <script src="hospital-dashboard.js?v=2"></script>
+
+</body>
+</html>

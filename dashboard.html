@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | بنك الدم المركزي</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+</head>
+<body class="dashboard-body">
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="img/4.jpg" alt="Main Blood Center Logo" class="logo-img">
+            <span class="logo-text">     مركز الدم الرئيسي</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#" id="logout-btn-main" class="btn btn-outline">تسجيل الخروج</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="margin-top: 30px;">
+        <div class="tabs-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="openDashboardTab(event, 'hospitals')">إدارة المستشفيات</button>
+                <button class="tab-btn" onclick="openDashboardTab(event, 'donors')">إدارة المتبرعين</button>
+                <button class="tab-btn" onclick="openDashboardTab(event, 'requests')">إدارة الطلبات</button>
+            </div>
+
+            <!-- قسم إدارة المستشفيات -->
+            <div id="hospitals" class="tab-content" style="display: block;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>قائمة المستشفيات المسجلة</h2>
+                    <button class="btn btn-primary" id="add-hospital-btn">+ إضافة مستشفى جديد</button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table" id="hospitals-table">
+                        <thead>
+                            <tr>
+                                <th>اسم المستشفى</th>
+                                <th>العنوان</th>
+                                <th>الهاتف</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                           <!-- سيتم تعبئة البيانات هنا -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- قسم إدارة المتبرعين -->
+            <div id="donors" class="tab-content">
+                <h2>قائمة المتبرعين</h2>
+                 <div class="table-wrapper">
+                    <table class="data-table" id="donors-table">
+                        <thead>
+                            <tr>
+                                <th>اسم المتبرع</th>
+                                <th>فصيلة الدم</th>
+                                <th>الهاتف</th>
+                                <th>العمر</th>
+                                <th>أمراض مزمنة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                           <!-- سيتم تعبئة البيانات هنا -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- قسم إدارة الطلبات -->
+            <div id="requests" class="tab-content">
+               <h2>جميع الطلبات الواردة</h2>
+               <div class="table-wrapper">
+                    <table class="data-table" id="requests-table">
+                        <thead>
+                            <tr>
+                                <th>اسم المستشفى</th>
+                                <th>فصيلة الدم</th>
+                                <th>الحالة</th>
+                                <th>الهاتف للتواصل</th>
+                                <th>تاريخ الطلب</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                           <!-- سيتم تعبئة البيانات هنا -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal لإضافة مستشفى جديد -->
+    <div id="add-hospital-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>إضافة مستشفى جديد وإنشاء حساب</h2>
+            <form id="add-hospital-form">
+                <p>الخطوة 1: إنشاء حساب دخول للمستشفى</p>
+                <div class="form-group"><label>البريد الإلكتروني للحساب:</label><input type="email" id="hosp-email" placeholder="e.g., hospital@domain.com" required></div>
+                <div class="form-group"><label>كلمة المرور:</label><input type="password" id="hosp-password" placeholder="6+ characters" required></div>
+                <hr style="margin: 20px 0;">
+                <p>الخطوة 2: إدخال بيانات المستشفى</p>
+                <div class="form-group"><label>اسم المستشفى:</label><input type="text" id="hosp-name" placeholder="e.g., مستشفى الشفاء المركزي" required></div>
+                <div class="form-group"><label>العنوان بالتفصيل:</label><input type="text" id="hosp-address" placeholder="e.g., 123 شارع النيل، القاهرة" required></div>
+                <div class="form-group"><label>رقم الهاتف:</label><input type="tel" id="hosp-phone" placeholder="e.g., 022xxxxxxx"></div>
+                <div style="display: flex; gap: 10px; justify-content: space-between;">
+                    <div class="form-group" style="width: 50%;"><label>خط العرض (Latitude):</label><input type="number" step="any" id="hosp-lat" placeholder="e.g., 30.0444" required></div>
+                    <div class="form-group" style="width: 50%;"><label>خط الطول (Longitude):</label><input type="number" step="any" id="hosp-lng" placeholder="e.g., 31.2357" required></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">حفظ وإنشاء الحساب</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

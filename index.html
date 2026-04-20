@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المركز الرئيسي للدم | تبرع بالدم، أنقذ حياة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map Library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="img/4.jpg" alt="Main Blood Center Logo" class="logo-img">
+            <span class="logo-text" >      مركز الدم الريسئ            </span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open navigation menu">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </button> 
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">التبرع والطلب</a></li>
+                <li><a href="faq.html">الأسئلة الشائعة</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+                <li><a href="login.html">لوحة التحكم</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero hero-with-bg">
+        <div class="hero-content">
+            <h1>تبرع بالدم، أنقذ حياة</h1>
+            <p>كل قطرة تهم. انضم إلينا في مهمتنا لضمان توفر إمدادات دم آمنة للجميع.</p>
+            <div class="hero-btns">
+                <a href="services.html" class="btn btn-primary">تبرع الآن</a>
+                <a href="services.html" class="btn btn-outline">طلب دم طارئ</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="urgent-requests-section">
+        <div class="container">
+            <h2 class="section-title">نداءات عاجلة</h2>
+            <div class="urgent-requests-grid" id="urgent-requests-grid">
+                <p>جاري تحميل النداءات العاجلة...</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 style="text-align: center; margin-bottom: 2rem;">خدماتنا</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+            <div class="card">
+                <h3>التبرع بالدم</h3>
+                <p>عملية بسيطة وآمنة يمكن أن تنقذ ما يصل إلى ثلاثة أرواح.</p>
+            </div>
+            <div class="card">
+                <h3>طلب دم</h3>
+                <p>إذا كنت بحاجة إلى دم، يمكننا المساعدة في أسرع وقت.</p>
+            </div>
+            <div class="card">
+                <h3>حملات توعية</h3>
+                <p>ننظم حملات لزيادة الوعي بأهمية التبرع بالدم.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="container stats-grid">
+          <div class="stat-item">
+              <h2 class="counter" data-target="1500">0</h2>
+              <p>المتبرعين المسجلين</p>
+          </div>
+          <div class="stat-item">
+              <h2 class="counter" data-target="4500">0</h2>
+              <p>أرواح تم إنقاذها</p>
+          </div>
+          <div class="stat-item">
+              <h2 class="counter" data-target="200">0</h2>
+              <p>تبرعات هذا الشهر</p>
+          </div>
+          <div class="stat-item">
+              <h2 class="counter" data-target="15">0</h2>
+              <p>المستشفيات الشريكة</p>
+          </div>
+      </div>
+    </section>
+
+    <!-- NEW: Interactive Stats Section -->
+    <section class="interactive-stats-section">
+        <div class="container">
+            <div class="interactive-grid">
+                <div class="stat-card" id="most-requested-blood-type-container">
+                    <h3>فصيلة الدم الأكثر طلبًا هذا الأسبوع</h3>
+                    <p class="blood-type-big" id="most-requested-blood-type">-</p>
+                    <p>أصحاب هذه الفصيلة مدعوون للتبرع بشكل عاجل</p>
+                </div>
+                <div class="map-container">
+                    <h3>المستشفيات الشريكة</h3>
+                    <div id="map"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="index.html" class="logo-container">
+                    <img src="img/4.jpg" alt="Main Blood Center Logo" class="logo-img">
+                    <span class="logo-text">البنك الرئيسي للدم</span>
+                </a>
+                <p>منظمة غير ربحية تهدف إلى سد الفجوة بين المتبرعين بالدم والمحتاجين إليه في حالات الطوارئ.</p>
+            </div>
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="services.html">التبرع والطلب</a></li>
+                    <li><a href="faq.html">الأسئلة الشائعة</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>تابعنا</h4>
+                <div class="social-media-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 البنك الرئيسي للدم. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase Config & Main JS -->
+    <script src="firebase-config.js"></script>
+    <!-- Leaflet Map Library JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="main.js"></script>
+
+</body>
+</html>

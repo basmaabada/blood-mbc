@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأسئلة الشائعة - بنك الدم المركزي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="img/4.jpg" alt="Main Blood Center Logo" class="logo-img">
+            <span class="logo-text">  مركز الدم الرئيسي</span>
+        </a>
+        <div class="hamburger" id="hamburger">☰</div>
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">التبرع والطلب</a></li>
+                <li><a href="faq.html">الأسئلة الشائعة</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+                <li><a href="login.html">لوحة التحكم</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container page-section">
+        <h1 class="section-title">الأسئلة الشائعة</h1>
+
+        <div class="faq-container">
+            <details class="faq-item">
+                <summary>من يمكنه التبرع بالدم؟</summary>
+                <p>بشكل عام، يجب أن يكون المتبرع بصحة جيدة، عمره بين 18 و 65 عامًا، ووزنه لا يقل عن 50 كجم. هناك بعض الشروط الأخرى التي يتم تقييمها قبل التبرع.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>كم مرة يمكنني التبرع بالدم؟</summary>
+                <p>يمكن للرجال التبرع كل 3 أشهر (12 أسبوعًا)، بينما يمكن للنساء التبرع كل 4 أشهر (16 أسبوعًا).</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>هل التبرع بالدم آمن؟</summary>
+                <p>نعم، العملية آمنة تمامًا. يتم استخدام أدوات جديدة ومعقمة لكل متبرع، ويتم التخلص منها بعد الاستخدام مرة واحدة فقط.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>كم من الوقت تستغرق عملية التبرع؟</summary>
+                <p>التسجيل والفحص الطبي يستغرقان حوالي 15-20 دقيقة. عملية سحب الدم نفسها تستغرق فقط من 8 إلى 10 دقائق. بعد ذلك، يُنصح بالراحة لمدة 10-15 دقيقة مع تناول وجبة خفيفة.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>ما هي النصائح التي يجب اتباعها قبل التبرع؟</summary>
+                <p>احرص على شرب كمية كافية من السوائل (خاصة الماء) في اليوم السابق للتبرع، وتناول وجبة صحية قبل التبرع بساعتين على الأقل، وتجنب الأطعمة الدهنية. ونم ليلة هادئة.</p>
+            </details>
+
+             <details class="faq-item">
+                <summary>هل يؤثر التبرع بالدم على صحتي أو يسبب الضعف؟</summary>
+                <p>لا. يقوم الجسم بتعويض حجم الدم المتبرع به (حوالي 450 مل) في غضون 24-48 ساعة. يشعر معظم الناس بحالة طبيعية تمامًا بعد التبرع. الشعور بالضعف نادر جدًا ومؤقت إن حدث.</p>
+            </details>
+        </div>
+    </main>
+
+    <script src="firebase-config.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
